@@ -18,15 +18,15 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
         private bool _lock = false;
 
         [ObservableProperty]
-        private StepType _type;
+        public partial StepType Type { get; set; }
 
         [ObservableProperty]
-        private int _location;
+        public partial int Location { get; set; }
 
         [ObservableProperty]
-        private string _item = "";
+        public partial string Item { get; set; } = "";
 
-        partial void OnItemChanged(string? oldValue, string newValue)
+        partial void OnItemChanged(string oldValue, string newValue)
         {
             if (!_loaded || _lock) return;
             if (!Type.ContainFlag(ParameterFlag.Item))
@@ -139,9 +139,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             _lock = false;
         }
 
-        [ObservableProperty]
-        private string _color = "";
-
         public void FromEntity(Step step)
         {
             _loaded = false;
@@ -152,7 +149,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
             Item = step.Item;
             Comment = step.Comment;
-            Color = step.Color;
             IsSkip = step.IsSkip;
             if (step.Type.ContainFlag(ParameterFlag.Amount))
             {
@@ -181,7 +177,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 Location = Location,
                 Type = Type,
                 Item = Item,
-                Color = Color,
                 Comment = Comment,
                 IsSkip = IsSkip
             };

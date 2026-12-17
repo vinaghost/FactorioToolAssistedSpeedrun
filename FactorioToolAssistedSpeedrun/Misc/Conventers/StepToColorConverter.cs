@@ -10,17 +10,31 @@ namespace FactorioToolAssistedSpeedrun.Misc.Conventers
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is not StepModel step) throw new ArgumentException("Value must be of type StepModel", nameof(value));
+            StepType? stepType = null;
+            if (value is StepModel step)
+            {
+                stepType = step.Type;
+            }
 
-            //if (!string.IsNullOrEmpty(step.Color)) return Color.FromName(step.Color);
+            if (value is CraftingModel crafting)
+            {
+                stepType = crafting.Type;
+            }
 
-            return step.Type switch
+            if (stepType == null)
+            {
+                throw new ArgumentException("Value must be of type StepModel or CraftingModel", nameof(value));
+            }
+
+            return stepType switch
             {
                 StepType.Build => "Cyan",
                 StepType.Stop => "Red",
                 StepType.Craft => "LightGray",
                 StepType.Walk => "Lime",
-                StepType.Speed or StepType.Pause or StepType.Save or StepType.KeepCrafting or StepType.KeepOnPath or StepType.KeepWalking or StepType.NeverIdle => "Yellow",
+                StepType.Save => "Orange",
+                StepType.Tech => "LightSkyBlue",
+                StepType.Speed or StepType.Pause or StepType.KeepCrafting or StepType.KeepOnPath or StepType.KeepWalking or StepType.NeverIdle => "Yellow",
                 _ => "White",
             };
         }

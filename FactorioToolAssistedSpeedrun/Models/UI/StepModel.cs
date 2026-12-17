@@ -286,25 +286,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
         }
 
         [ObservableProperty]
-        public partial string Color { get; set; } = "";
-
-        partial void OnColorChanged(string oldValue, string newValue)
-        {
-            if (!_loaded || _lock) return;
-
-            _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, string>>();
-            command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                str => str,
-                model => model.Color,
-                step => step.Color));
-            command?.Commit(true);
-
-            _lock = false;
-        }
-
-        [ObservableProperty]
         public partial string Comment { get; set; } = "";
 
         partial void OnCommentChanged(string oldValue, string newValue)
@@ -350,7 +331,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 Name = Name,
                 Location = Location,
                 Type = Type,
-                Color = Color,
                 Comment = Comment,
                 IsSkip = IsSkip
             };
@@ -457,7 +437,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 Modifier = "";
             }
 
-            Color = step.Color;
             Comment = step.Comment;
             IsSkip = step.IsSkip;
 

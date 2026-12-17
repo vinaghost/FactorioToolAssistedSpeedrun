@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
+
 using FactorioToolAssistedSpeedrun.Services;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FactorioToolAssistedSpeedrun.ViewModels

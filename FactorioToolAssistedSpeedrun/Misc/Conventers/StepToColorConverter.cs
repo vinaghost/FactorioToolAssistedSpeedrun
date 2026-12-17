@@ -1,8 +1,8 @@
-﻿using FactorioToolAssistedSpeedrun.Enums;
-using FactorioToolAssistedSpeedrun.Models.UI;
-
-using System.Globalization;
+﻿using System.Globalization;
 using System.Windows.Data;
+
+using FactorioToolAssistedSpeedrun.Enums;
+using FactorioToolAssistedSpeedrun.Models.UI;
 
 namespace FactorioToolAssistedSpeedrun.Misc.Conventers
 {

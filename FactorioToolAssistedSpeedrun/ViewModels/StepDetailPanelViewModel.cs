@@ -1,12 +1,12 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Collections.ObjectModel;
+
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
 
 using FactorioToolAssistedSpeedrun.Enums;
 using FactorioToolAssistedSpeedrun.Services;
 
 using Microsoft.Extensions.DependencyInjection;
-
-using System.Collections.ObjectModel;
 
 namespace FactorioToolAssistedSpeedrun.ViewModels
 {

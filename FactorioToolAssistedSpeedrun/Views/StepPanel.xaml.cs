@@ -1,10 +1,12 @@
-﻿using CommunityToolkit.Mvvm.DependencyInjection;
-using FactorioToolAssistedSpeedrun.Services;
-using FactorioToolAssistedSpeedrun.ViewModels;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+
+using CommunityToolkit.Mvvm.DependencyInjection;
+
+using FactorioToolAssistedSpeedrun.Services;
+using FactorioToolAssistedSpeedrun.ViewModels;
 
 namespace FactorioToolAssistedSpeedrun.Views
 {

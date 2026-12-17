@@ -1,13 +1,13 @@
-﻿using FactorioToolAssistedSpeedrun.Entities;
+﻿using System.Collections.Concurrent;
+using System.Collections.ObjectModel;
+using System.Linq.Expressions;
+using System.Reflection;
+
+using FactorioToolAssistedSpeedrun.Entities;
 using FactorioToolAssistedSpeedrun.Models.UI;
 using FactorioToolAssistedSpeedrun.Services;
 
 using Microsoft.Data.Sqlite;
-
-using System.Collections.Concurrent;
-using System.Collections.ObjectModel;
-using System.Linq.Expressions;
-using System.Reflection;
 
 namespace FactorioToolAssistedSpeedrun.Commands.Steps
 {

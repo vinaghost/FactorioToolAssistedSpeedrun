@@ -1,9 +1,10 @@
-﻿using FactorioToolAssistedSpeedrun.Constants;
+﻿using System.IO;
+
+using FactorioToolAssistedSpeedrun.Constants;
 using FactorioToolAssistedSpeedrun.Entities;
 using FactorioToolAssistedSpeedrun.Enums;
 using FactorioToolAssistedSpeedrun.Models.Database;
 using FactorioToolAssistedSpeedrun.Models.Game;
-using System.IO;
 
 namespace FactorioToolAssistedSpeedrun.Commands.Features
 {

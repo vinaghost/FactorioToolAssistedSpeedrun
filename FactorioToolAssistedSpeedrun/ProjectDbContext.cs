@@ -1,11 +1,11 @@
-﻿using FactorioToolAssistedSpeedrun.Entities;
+﻿using System.IO;
+
+using FactorioToolAssistedSpeedrun.Entities;
 using FactorioToolAssistedSpeedrun.Enums;
 using FactorioToolAssistedSpeedrun.Models.Database;
 using FactorioToolAssistedSpeedrun.Services;
 
 using Microsoft.Data.Sqlite;
-
-using System.IO;
 
 namespace FactorioToolAssistedSpeedrun
 {

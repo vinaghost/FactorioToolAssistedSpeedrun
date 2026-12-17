@@ -1,6 +1,7 @@
-using FactorioToolAssistedSpeedrun.Enums;
 using System.Globalization;
 using System.Windows.Data;
+
+using FactorioToolAssistedSpeedrun.Enums;
 
 namespace FactorioToolAssistedSpeedrun.Misc.Conventers
 {

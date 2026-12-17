@@ -1,6 +1,7 @@
-﻿using FactorioToolAssistedSpeedrun.Constants;
-using System.IO;
+﻿using System.IO;
 using System.Text;
+
+using FactorioToolAssistedSpeedrun.Constants;
 
 namespace FactorioToolAssistedSpeedrun.Commands.Features
 {

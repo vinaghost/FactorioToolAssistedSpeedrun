@@ -1,7 +1,8 @@
-﻿using FactorioToolAssistedSpeedrun.Models.Game;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
+
+using FactorioToolAssistedSpeedrun.Models.Game;
 
 namespace FactorioToolAssistedSpeedrun.Services
 {

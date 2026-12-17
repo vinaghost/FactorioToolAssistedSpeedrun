@@ -1,7 +1,9 @@
-using CommunityToolkit.Mvvm.DependencyInjection;
-using FactorioToolAssistedSpeedrun.Services;
 using System.Globalization;
 using System.Windows.Data;
+
+using CommunityToolkit.Mvvm.DependencyInjection;
+
+using FactorioToolAssistedSpeedrun.Services;
 
 namespace FactorioToolAssistedSpeedrun.Misc.Conventers
 {

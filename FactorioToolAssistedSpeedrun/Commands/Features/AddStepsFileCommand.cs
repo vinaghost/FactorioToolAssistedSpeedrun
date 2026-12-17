@@ -1,8 +1,9 @@
-﻿using FactorioToolAssistedSpeedrun.Entities;
+﻿using System.IO;
+using System.Text;
+
+using FactorioToolAssistedSpeedrun.Entities;
 using FactorioToolAssistedSpeedrun.Enums;
 using FactorioToolAssistedSpeedrun.Models.Database;
-using System.IO;
-using System.Text;
 
 namespace FactorioToolAssistedSpeedrun.Commands.Features
 {

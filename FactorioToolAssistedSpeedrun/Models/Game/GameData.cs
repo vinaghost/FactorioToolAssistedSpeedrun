@@ -1,7 +1,8 @@
-﻿using FactorioToolAssistedSpeedrun.Misc.Conventers;
-using FactorioToolAssistedSpeedrun.Models.Prototypes;
-using System.Collections.Frozen;
+﻿using System.Collections.Frozen;
 using System.Text.Json.Serialization;
+
+using FactorioToolAssistedSpeedrun.Misc.Conventers;
+using FactorioToolAssistedSpeedrun.Models.Prototypes;
 
 namespace FactorioToolAssistedSpeedrun.Models.Game
 {

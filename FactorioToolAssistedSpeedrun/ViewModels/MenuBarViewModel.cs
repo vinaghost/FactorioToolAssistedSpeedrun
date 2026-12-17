@@ -1,6 +1,11 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.IO;
+using System.Text.Json;
+using System.Windows;
+
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Input;
+
 using FactorioToolAssistedSpeedrun.Commands;
 using FactorioToolAssistedSpeedrun.Commands.Features;
 using FactorioToolAssistedSpeedrun.Constants;
@@ -9,11 +14,9 @@ using FactorioToolAssistedSpeedrun.Models.Prototypes;
 using FactorioToolAssistedSpeedrun.Queries;
 using FactorioToolAssistedSpeedrun.Services;
 using FactorioToolAssistedSpeedrun.Views;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
-using System.IO;
-using System.Text.Json;
-using System.Windows;
 
 namespace FactorioToolAssistedSpeedrun.ViewModels
 {

@@ -1,5 +1,6 @@
 ﻿using FactorioToolAssistedSpeedrun.Enums;
 using FactorioToolAssistedSpeedrun.Models.Database;
+
 using Microsoft.Data.Sqlite;
 
 namespace FactorioToolAssistedSpeedrun.Queries

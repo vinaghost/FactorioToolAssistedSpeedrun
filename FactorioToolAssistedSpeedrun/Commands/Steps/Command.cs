@@ -1,6 +1,7 @@
-﻿using FactorioToolAssistedSpeedrun.Models.UI;
+﻿using System.Collections.ObjectModel;
+
+using FactorioToolAssistedSpeedrun.Models.UI;
 using FactorioToolAssistedSpeedrun.Services;
-using System.Collections.ObjectModel;
 
 namespace FactorioToolAssistedSpeedrun.Commands.Steps
 {

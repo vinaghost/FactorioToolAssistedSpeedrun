@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
+
 using FactorioToolAssistedSpeedrun.Commands.Steps;
 using FactorioToolAssistedSpeedrun.Entities;
 using FactorioToolAssistedSpeedrun.Enums;
@@ -10,8 +11,8 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 {
     public partial class StepModel : ObservableObject
     {
-        private readonly ICommandStack _commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
-        private readonly IDataService _dataService = Ioc.Default.GetRequiredService<IDataService>();
+        private static readonly ICommandStack _commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+        private static readonly IDataService _dataService = Ioc.Default.GetRequiredService<IDataService>();
 
         public Guid Id { get; private set; } = Guid.NewGuid();
         public string Name { get; private set; } = "";

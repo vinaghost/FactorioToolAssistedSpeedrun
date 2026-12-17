@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.DependencyInjection;
+
 using FactorioToolAssistedSpeedrun.Commands.Steps;
 using FactorioToolAssistedSpeedrun.Entities;
 using FactorioToolAssistedSpeedrun.Enums;
@@ -9,8 +10,8 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 {
     public partial class CraftingModel : ObservableObject
     {
-        private readonly ICommandStack _commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
-        private readonly IDataService _dataService = Ioc.Default.GetRequiredService<IDataService>();
+        private static readonly ICommandStack _commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+        private static readonly IDataService _dataService = Ioc.Default.GetRequiredService<IDataService>();
         public Guid Id { get; set; }
 
         private bool _loaded = false;
@@ -27,28 +28,32 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
         partial void OnItemChanged(string? oldValue, string newValue)
         {
-            if (!_loaded) return;
-            if (_lock) return;
+            if (!_loaded || _lock) return;
+            if (!Type.ContainFlag(ParameterFlag.Item))
+            {
+                Item = "";
+                return;
+            }
+
+            var isValidItem = Type == StepType.Tech
+                ? _dataService.GameData.Technologies.ContainsKey(newValue)
+                : Type == StepType.Recipe
+                    ? _dataService.GameData.Recipes.ContainsKey(newValue)
+                    : _dataService.GameData.Items.ContainsKey(newValue);
+            if (!isValidItem)
+            {
+                Item = oldValue ?? "";
+                return;
+            }
 
             _lock = true;
 
-            if (!_dataService.GameData.Items.ContainsKey(newValue))
-            {
-                Item = oldValue ?? "";
-            }
-            else
-            {
-                var command = _commandStack.Push<UpdateStepPropertyCommand<string, string>>();
-                if (command is not null)
-                {
-                    command.Setup(new("", Id, oldValue ?? "", newValue,
-                        str => str,
-                        model => model.Item,
-                        step => step.Item));
-
-                    command.Commit();
-                }
-            }
+            var command = _commandStack.Push<UpdateStepPropertyCommand<string, string>>();
+            command?.Setup(new("", Id, oldValue ?? "", newValue,
+                str => str,
+                model => model.Item,
+                step => step.Item));
+            command?.Commit(true);
 
             _lock = false;
         }
@@ -58,40 +63,40 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
         partial void OnAmountChanged(string? oldValue, string newValue)
         {
-            if (!_loaded) return;
-            if (_lock) return;
+            if (!_loaded || _lock) return;
             if (newValue == "All") newValue = "0";
-
-            _lock = true;
+            if (!Type.ContainFlag(ParameterFlag.Amount))
+            {
+                Amount = "";
+                return;
+            }
 
             if (!double.TryParse(newValue, out var value))
             {
                 Amount = oldValue ?? "";
+                return;
             }
-            else
-            {
-                if (value == 0)
-                {
-                    Amount = "All";
-                }
-                else if (value < 0)
-                {
-                    Amount = oldValue ?? "";
-                }
-                else
-                {
-                    var command = _commandStack.Push<UpdateStepPropertyCommand<string, int>>();
-                    if (command is not null)
-                    {
-                        command.Setup(new("", Id, oldValue ?? "", newValue,
-                            str => int.Parse(str),
-                            model => model.Amount,
-                            step => step.Amount));
 
-                        command.Commit();
-                    }
-                }
+            if (value == 0)
+            {
+                Amount = "All";
+                return;
             }
+
+            if (value < 0)
+            {
+                Amount = oldValue ?? "";
+                return;
+            }
+
+            _lock = true;
+
+            var command = _commandStack.Push<UpdateStepPropertyCommand<string, int>>();
+            command?.Setup(new("", Id, oldValue ?? "", newValue,
+                str => int.Parse(str),
+                model => model.Amount,
+                step => step.Amount));
+            command?.Commit(true);
 
             _lock = false;
         }
@@ -101,19 +106,18 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
         partial void OnCommentChanged(string? oldValue, string newValue)
         {
-            if (!_loaded) return;
-            if (_lock) return;
+            if (!_loaded || _lock) return;
+
+            _lock = true;
 
             var command = _commandStack.Push<UpdateStepPropertyCommand<string, string>>();
-            if (command is not null)
-            {
-                command.Setup(new("", Id, oldValue ?? "", newValue,
-                    str => str,
-                    model => model.Comment,
-                    step => step.Comment));
+            command?.Setup(new("", Id, oldValue ?? "", newValue,
+                str => str,
+                model => model.Comment,
+                step => step.Comment));
+            command?.Commit(true);
 
-                command.Commit();
-            }
+            _lock = false;
         }
 
         [ObservableProperty]
@@ -121,24 +125,25 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
         partial void OnIsSkipChanged(bool oldValue, bool newValue)
         {
-            if (!_loaded) return;
-            if (_lock) return;
+            if (!_loaded || _lock) return;
+
+            _lock = true;
 
             var command = _commandStack.Push<UpdateStepPropertyCommand<bool, bool>>();
-            if (command is not null)
-            {
-                command.Setup(new("", Id, oldValue, newValue,
-                    str => str,
-                    model => model.IsSkip,
-                    step => step.IsSkip));
+            command?.Setup(new("", Id, oldValue, newValue,
+                str => str,
+                model => model.IsSkip,
+                step => step.IsSkip));
+            command?.Commit(true);
 
-                command.Commit();
-            }
+            _lock = false;
         }
+
+        [ObservableProperty]
+        private string _color = "";
 
         public void FromEntity(Step step)
         {
-            if (step.Type != StepType.Craft) return;
             _loaded = false;
 
             Id = step.Id;
@@ -147,14 +152,22 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
             Item = step.Item;
             Comment = step.Comment;
+            Color = step.Color;
             IsSkip = step.IsSkip;
-            if (step.Amount < 1)
+            if (step.Type.ContainFlag(ParameterFlag.Amount))
             {
-                Amount = "All";
+                if (step.Amount < 1)
+                {
+                    Amount = "All";
+                }
+                else
+                {
+                    Amount = $"{step.Amount}";
+                }
             }
             else
             {
-                Amount = $"{step.Amount}";
+                Amount = "";
             }
             _loaded = true;
         }
@@ -168,17 +181,21 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 Location = Location,
                 Type = Type,
                 Item = Item,
-                Color = "",
+                Color = Color,
                 Comment = Comment,
                 IsSkip = IsSkip
             };
-            if (Amount == "All")
+
+            if (Type.ContainFlag(ParameterFlag.Amount))
             {
-                step.Amount = 0;
-            }
-            else
-            {
-                step.Amount = int.Parse(Amount);
+                if (Amount == "All")
+                {
+                    step.Amount = 0;
+                }
+                else
+                {
+                    step.Amount = int.Parse(Amount);
+                }
             }
             return step;
         }

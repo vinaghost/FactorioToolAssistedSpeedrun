@@ -86,9 +86,9 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
         }
 
         [ObservableProperty]
-        private string _amount = "";
+        public partial string Amount { get; set; } = "";
 
-        partial void OnAmountChanged(string? oldValue, string newValue)
+        partial void OnAmountChanged(string oldValue, string newValue)
         {
             if (!_loaded || _lock) return;
             if (newValue == "All") newValue = "0";

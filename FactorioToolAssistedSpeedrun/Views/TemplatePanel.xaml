@@ -207,7 +207,7 @@
                     Header="Step">
                     <DataGridTextColumn.CellStyle>
                         <Style TargetType="{x:Type DataGridCell}">
-                            <Setter Property="Background" Value="{Binding ., Converter={StaticResource StepToColorConverter}}" />
+                            <Setter Property="Background" Value="{Binding Type, Mode=OneWay, Converter={StaticResource StepToColorConverter}}" />
                             <Style.Triggers>
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter Property="Foreground" Value="White" />

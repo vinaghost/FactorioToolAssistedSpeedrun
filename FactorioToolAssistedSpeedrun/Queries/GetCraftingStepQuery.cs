@@ -13,7 +13,7 @@ namespace FactorioToolAssistedSpeedrun.Queries
         {
             using var context = new ProjectDbContext(ProjectDataFile);
 
-            var stepTypes = new[] { StepType.Craft, StepType.Tech, StepType.Save }; // Add your desired types here
+            var stepTypes = new[] { StepType.Craft, StepType.Tech, StepType.Save };
 
             // 1. Create parameter names like "$type0, $type1"
             var paramNames = stepTypes.Select((_, index) => $"$type{index}").ToArray();

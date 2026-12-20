@@ -2,7 +2,6 @@
 using System.Windows.Data;
 
 using FactorioToolAssistedSpeedrun.Enums;
-using FactorioToolAssistedSpeedrun.Models.UI;
 
 namespace FactorioToolAssistedSpeedrun.Misc.Conventers
 {
@@ -10,20 +9,9 @@ namespace FactorioToolAssistedSpeedrun.Misc.Conventers
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            StepType? stepType = null;
-            if (value is StepModel step)
+            if (value is not StepType stepType)
             {
-                stepType = step.Type;
-            }
-
-            if (value is CraftingModel crafting)
-            {
-                stepType = crafting.Type;
-            }
-
-            if (stepType == null)
-            {
-                throw new ArgumentException("Value must be of type StepModel or CraftingModel", nameof(value));
+                throw new ArgumentException("Value must be of type StepType", nameof(value));
             }
 
             return stepType switch

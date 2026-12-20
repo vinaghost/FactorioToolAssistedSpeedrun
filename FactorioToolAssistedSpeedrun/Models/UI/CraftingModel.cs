@@ -53,15 +53,15 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 str => str,
                 model => model.Item,
                 step => step.Item));
-            command?.Commit(true);
+            command?.Commit();
 
             _lock = false;
         }
 
         [ObservableProperty]
-        private string _amount = "";
+        public partial string Amount { get; set; } = "";
 
-        partial void OnAmountChanged(string? oldValue, string newValue)
+        partial void OnAmountChanged(string oldValue, string newValue)
         {
             if (!_loaded || _lock) return;
             if (newValue == "All") newValue = "0";
@@ -96,15 +96,15 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 str => int.Parse(str),
                 model => model.Amount,
                 step => step.Amount));
-            command?.Commit(true);
+            command?.Commit();
 
             _lock = false;
         }
 
         [ObservableProperty]
-        private string _comment = "";
+        public partial string Comment { get; set; } = "";
 
-        partial void OnCommentChanged(string? oldValue, string newValue)
+        partial void OnCommentChanged(string oldValue, string newValue)
         {
             if (!_loaded || _lock) return;
 
@@ -115,13 +115,13 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 str => str,
                 model => model.Comment,
                 step => step.Comment));
-            command?.Commit(true);
+            command?.Commit();
 
             _lock = false;
         }
 
         [ObservableProperty]
-        private bool _isSkip;
+        public partial bool IsSkip { get; set; }
 
         partial void OnIsSkipChanged(bool oldValue, bool newValue)
         {
@@ -134,7 +134,7 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 str => str,
                 model => model.IsSkip,
                 step => step.IsSkip));
-            command?.Commit(true);
+            command?.Commit();
 
             _lock = false;
         }

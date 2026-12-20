@@ -11,9 +11,6 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 {
     public partial class StepModel : ObservableObject
     {
-        private static readonly ICommandStack _commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
-        private static readonly IDataService _dataService = Ioc.Default.GetRequiredService<IDataService>();
-
         public Guid Id { get; private set; } = Guid.NewGuid();
         public string Name { get; private set; } = "";
         private bool _loaded = false;
@@ -44,15 +41,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             }
 
             _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, double>>();
-            command?.Setup(new(Name, Id, oldValue, newValue,
-                str => double.Parse(str),
-                model => model.X,
-                step => step.X));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<string, double>>();
+                command?.Setup(new(Name, Id, oldValue, newValue,
+                    str => double.Parse(str),
+                    model => model.X,
+                    step => step.X));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         [ObservableProperty]
@@ -74,15 +76,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             }
 
             _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, double>>();
-            command?.Setup(new(Name, Id, oldValue, newValue,
-                str => double.Parse(str),
-                model => model.Y,
-                step => step.Y));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<string, double>>();
+                command?.Setup(new(Name, Id, oldValue, newValue,
+                    str => double.Parse(str),
+                    model => model.Y,
+                    step => step.Y));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         [ObservableProperty]
@@ -117,15 +124,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             }
 
             _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, int>>();
-            command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                str => int.Parse(str),
-                model => model.Amount,
-                step => step.Amount));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<string, int>>();
+                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                    str => int.Parse(str),
+                    model => model.Amount,
+                    step => step.Amount));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         [ObservableProperty]
@@ -140,11 +152,13 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 return;
             }
 
+            var dataService = Ioc.Default.GetRequiredService<IDataService>();
+
             var isValidItem = Type == StepType.Tech
-                ? _dataService.GameData.Technologies.ContainsKey(newValue)
+                ? dataService.GameData.Technologies.ContainsKey(newValue)
                 : Type == StepType.Recipe
-                    ? _dataService.GameData.Recipes.ContainsKey(newValue)
-                    : _dataService.GameData.Items.ContainsKey(newValue);
+                    ? dataService.GameData.Recipes.ContainsKey(newValue)
+                    : dataService.GameData.Items.ContainsKey(newValue);
             if (!isValidItem)
             {
                 Item = oldValue ?? "";
@@ -152,15 +166,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             }
 
             _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, string>>();
-            command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                str => str,
-                model => model.Item,
-                step => step.Item));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<string, string>>();
+                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                    str => str,
+                    model => model.Item,
+                    step => step.Item));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         [ObservableProperty]
@@ -179,15 +198,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 }
 
                 _lock = true;
-
-                var command = _commandStack.Push<UpdateStepPropertyCommand<string, OrientationType?>>();
-                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                    str => OrientationTypeExtensions.FromString(str),
-                    model => model.Orientation,
-                    step => step.Orientation));
-                command?.Commit(true);
-
-                _lock = false;
+                try
+                {
+                    var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                    var command = commandStack.Push<UpdateStepPropertyCommand<string, OrientationType?>>();
+                    command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                        str => OrientationTypeExtensions.FromString(str),
+                        model => model.Orientation,
+                        step => step.Orientation));
+                    command?.Commit(true);
+                }
+                finally
+                {
+                    _lock = false;
+                }
                 return;
             }
 
@@ -200,15 +224,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 }
 
                 _lock = true;
-
-                var command = _commandStack.Push<UpdateStepPropertyCommand<string, InventoryType?>>();
-                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                    str => InventoryTypeExtensions.FromString(str),
-                    model => model.Inventory,
-                    step => step.Orientation));
-                command?.Commit(true);
-
-                _lock = false;
+                try
+                {
+                    var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                    var command = commandStack.Push<UpdateStepPropertyCommand<string, InventoryType?>>();
+                    command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                        str => InventoryTypeExtensions.FromString(str),
+                        model => model.Inventory,
+                        step => step.Orientation));
+                    command?.Commit(true);
+                }
+                finally
+                {
+                    _lock = false;
+                }
                 return;
             }
 
@@ -221,15 +250,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
                 }
 
                 _lock = true;
-
-                var command = _commandStack.Push<UpdateStepPropertyCommand<string, Priority?>>();
-                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                    str => Priority.FromString(str),
-                    model => model.Priority,
-                    step => step.Orientation));
-                command?.Commit(true);
-
-                _lock = false;
+                try
+                {
+                    var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                    var command = commandStack.Push<UpdateStepPropertyCommand<string, Priority?>>();
+                    command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                        str => Priority.FromString(str),
+                        model => model.Priority,
+                        step => step.Orientation));
+                    command?.Commit(true);
+                }
+                finally
+                {
+                    _lock = false;
+                }
                 return;
             }
 
@@ -274,15 +308,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             }
 
             _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, ModifierType?>>();
-            command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                str => ModifierTypeExtensions.FromString(str),
-                model => model.Modifier,
-                step => step.Modifier));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<string, ModifierType?>>();
+                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                    str => ModifierTypeExtensions.FromString(str),
+                    model => model.Modifier,
+                    step => step.Modifier));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         [ObservableProperty]
@@ -293,15 +332,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
             if (!_loaded || _lock) return;
 
             _lock = true;
-
-            var command = _commandStack.Push<UpdateStepPropertyCommand<string, string>>();
-            command?.Setup(new(Name, Id, oldValue ?? "", newValue,
-                str => str,
-                model => model.Comment,
-                step => step.Comment));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<string, string>>();
+                command?.Setup(new(Name, Id, oldValue ?? "", newValue,
+                    str => str,
+                    model => model.Comment,
+                    step => step.Comment));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         [ObservableProperty]
@@ -313,14 +357,20 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
 
             _lock = true;
 
-            var command = _commandStack.Push<UpdateStepPropertyCommand<bool, bool>>();
-            command?.Setup(new(Name, Id, oldValue, newValue,
-                str => str,
-                model => model.IsSkip,
-                step => step.IsSkip));
-            command?.Commit(true);
-
-            _lock = false;
+            try
+            {
+                var commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+                var command = commandStack.Push<UpdateStepPropertyCommand<bool, bool>>();
+                command?.Setup(new(Name, Id, oldValue, newValue,
+                    str => str,
+                    model => model.IsSkip,
+                    step => step.IsSkip));
+                command?.Commit(true);
+            }
+            finally
+            {
+                _lock = false;
+            }
         }
 
         public Step ToEntity()

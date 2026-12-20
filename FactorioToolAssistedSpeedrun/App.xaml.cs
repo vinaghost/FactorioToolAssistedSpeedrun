@@ -59,6 +59,7 @@ namespace FactorioToolAssistedSpeedrun
             services.AddTransient<MoveStepCommand>();
             services.AddTransient<ReplacePointCommand>();
             services.AddTransient<SortStepCommand>();
+            services.AddTransient<FixStepCommand>();
             services.AddTransient(typeof(UpdateStepPropertyCommand<,>));
 
             return services.BuildServiceProvider();

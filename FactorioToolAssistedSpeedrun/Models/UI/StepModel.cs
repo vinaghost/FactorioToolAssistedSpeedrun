@@ -16,6 +16,10 @@ namespace FactorioToolAssistedSpeedrun.Models.UI
         private bool _loaded = false;
         private bool _lock = false;
 
+        public void Lock() => _lock = true;
+
+        public void Unlock() => _lock = false;
+
         [ObservableProperty]
         public partial int Location { get; set; }
 

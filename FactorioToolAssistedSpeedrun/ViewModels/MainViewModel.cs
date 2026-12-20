@@ -239,5 +239,110 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
                 command.Commit();
             }
         }
+
+        [RelayCommand]
+        private void FixX(System.Collections.IList selectedItems)
+        {
+            var items = selectedItems.OfType<StepModel>().Select(x => x.ToEntity()).OrderBy(x => x.Location).ToList();
+            if (!items.All(x => x.Type.ContainFlag(ParameterFlag.Point)))
+            {
+                MessageBox.Show("Fix X only works with steps that have coordinates.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            var dialog = new InputDialog("Enter new value:", $"Fix X value for {items.Count} items")
+            {
+                Owner = Application.Current.MainWindow
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                string result = dialog.ResponseText;
+
+                if (double.TryParse(result, out double newValue))
+                {
+                    var command = _commandStack.Push<FixStepCommand>();
+                    if (command is not null)
+                    {
+                        command.Setup(new("", items, FixType.FixX, newValue));
+                        command.Commit();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Invalid input. Please enter a valid number.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        [RelayCommand]
+        private void FixY(System.Collections.IList selectedItems)
+        {
+            var items = selectedItems.OfType<StepModel>().Select(x => x.ToEntity()).OrderBy(x => x.Location).ToList();
+            if (!items.All(x => x.Type.ContainFlag(ParameterFlag.Point)))
+            {
+                MessageBox.Show("Fix Y only works with steps that have coordinates.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            var dialog = new InputDialog("Enter new value:", $"Fix Y value for {items.Count} items")
+            {
+                Owner = Application.Current.MainWindow
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                string result = dialog.ResponseText;
+
+                if (double.TryParse(result, out double newValue))
+                {
+                    var command = _commandStack.Push<FixStepCommand>();
+                    if (command is not null)
+                    {
+                        command.Setup(new("", items, FixType.FixY, newValue));
+                        command.Commit();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Invalid input. Please enter a valid number.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        [RelayCommand]
+        private void FixAmount(System.Collections.IList selectedItems)
+        {
+            var items = selectedItems.OfType<StepModel>().Select(x => x.ToEntity()).OrderBy(x => x.Location).ToList();
+            if (!items.All(x => x.Type.ContainFlag(ParameterFlag.Amount)))
+            {
+                MessageBox.Show("Fix Amount only works with steps that have amount.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            var dialog = new InputDialog("Enter new value:", $"Fix Amount value for {items.Count} items")
+            {
+                Owner = Application.Current.MainWindow
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                string result = dialog.ResponseText;
+
+                if (double.TryParse(result, out double newValue))
+                {
+                    var command = _commandStack.Push<FixStepCommand>();
+                    if (command is not null)
+                    {
+                        command.Setup(new("", items, FixType.FixAmount, newValue));
+                        command.Commit();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Invalid input. Please enter a valid number.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
     }
 }

@@ -55,7 +55,7 @@
             EnableRowVirtualization="True"
             ItemsSource="{Binding PanelService.CraftingCollection, Mode=OneWay}"
             ScrollViewer.IsDeferredScrollingEnabled="True"
-            SelectedItem="{Binding PanelService.SelectedCraftStep}"
+            SelectedIndex="{Binding PanelService.SelectedCraftStepIndex}"
             SelectionMode="Extended"
             VirtualizingPanel.IsVirtualizing="True"
             VirtualizingPanel.VirtualizationMode="Recycling">
@@ -87,7 +87,7 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="60"
                     Binding="{Binding Amount}"
                     Header="Amount" />
                 <DataGridTextColumn
@@ -105,7 +105,7 @@
                     Binding="{Binding Comment}"
                     Header="Comment" />
                 <DataGridCheckBoxColumn
-                    Width="Auto"
+                    Width="35"
                     Binding="{Binding IsSkip}"
                     Header="Skip" />
             </DataGrid.Columns>

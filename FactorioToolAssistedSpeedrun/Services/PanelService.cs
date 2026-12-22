@@ -77,11 +77,13 @@ namespace FactorioToolAssistedSpeedrun.Services
 
         public ObservableCollectionEx<StepModel> StepCollection { get; set; } = [];
 
-        [ObservableProperty]
-        public partial StepModel? SelectedStep { get; set; }
+        public StepModel? SelectedStep =>
+            SelectedStepIndex >= 0 && SelectedStepIndex < StepCollection.Count
+                ? StepCollection[SelectedStepIndex]
+                : null;
 
         [ObservableProperty]
-        public partial int SelectedStepIndex { get; set; }
+        public partial int SelectedStepIndex { get; set; } = -1;
 
         private CancellationTokenSource? _selectedStepIndexUpdateCancellation;
 
@@ -113,16 +115,23 @@ namespace FactorioToolAssistedSpeedrun.Services
 
         public ObservableCollectionEx<CraftingModel> CraftingCollection { get; set; } = [];
 
+        public CraftingModel? SelectedCraftStep =>
+            SelectedCraftStepIndex >= 0 && SelectedCraftStepIndex < CraftingCollection.Count
+                ? CraftingCollection[SelectedCraftStepIndex]
+                : null;
+
         [ObservableProperty]
-        public partial CraftingModel? SelectedCraftStep { get; set; }
+        public partial int SelectedCraftStepIndex { get; set; } = -1;
 
         public ObservableCollectionEx<StepModel> TemplateStepCollection { get; set; } = [];
 
-        [ObservableProperty]
-        public partial StepModel? SelectedTemplateStep { get; set; }
+        public StepModel? SelectedTemplateStep =>
+            SelectedTemplateStepIndex >= 0 && SelectedTemplateStepIndex < TemplateStepCollection.Count
+                ? TemplateStepCollection[SelectedTemplateStepIndex]
+                : null;
 
         [ObservableProperty]
-        public partial int SelectedTemplateStepIndex { get; set; }
+        public partial int SelectedTemplateStepIndex { get; set; } = -1;
 
         public ObservableCollection<string> TemplateCollection { get; set; } = [];
 
@@ -174,7 +183,7 @@ namespace FactorioToolAssistedSpeedrun.Services
             {
                 return;
             }
-            SelectedStep = StepCollection[line - 1];
+            SelectedStepIndex = line - 1;
             ScrollToSelectedStep?.Invoke();
         }
 
@@ -197,9 +206,10 @@ namespace FactorioToolAssistedSpeedrun.Services
                 LoadCrafting(crafts);
                 if (currentItem != Guid.Empty)
                 {
-                    SelectedCraftStep = CraftingCollection.FirstOrDefault(x => x.Id == currentItem);
+                    var selectedCraftStep = CraftingCollection.FirstOrDefault(x => x.Id == currentItem);
+                    if (selectedCraftStep is not null)
+                        SelectedCraftStepIndex = CraftingCollection.IndexOf(selectedCraftStep);
                 }
-                ;
             });
         }
 

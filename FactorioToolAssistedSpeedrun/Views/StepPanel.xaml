@@ -97,7 +97,7 @@
         <DataGrid
             x:Name="Steps"
             Grid.Row="1"
-            Grid.ColumnSpan="7"
+            Grid.ColumnSpan="6"
             Margin="0,5,0,0"
             AutoGenerateColumns="False"
             CanUserAddRows="False"
@@ -111,7 +111,6 @@
             RowHeight="20"
             ScrollViewer.IsDeferredScrollingEnabled="True"
             SelectedIndex="{Binding PanelService.SelectedStepIndex}"
-            SelectedItem="{Binding PanelService.SelectedStep}"
             SelectionMode="Extended"
             VirtualizingPanel.IsVirtualizing="True"
             VirtualizingPanel.VirtualizationMode="Recycling">
@@ -143,15 +142,15 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="45"
                     Binding="{Binding X}"
                     Header="X" />
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="45"
                     Binding="{Binding Y}"
                     Header="Y" />
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="60"
                     Binding="{Binding Amount}"
                     Header="Amount" />
                 <DataGridTextColumn
@@ -177,7 +176,7 @@
                     Binding="{Binding Comment}"
                     Header="Comment" />
                 <DataGridCheckBoxColumn
-                    Width="Auto"
+                    Width="35"
                     Binding="{Binding IsSkip}"
                     Header="Skip" />
             </DataGrid.Columns>

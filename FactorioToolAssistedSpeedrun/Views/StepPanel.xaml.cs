@@ -26,6 +26,7 @@ namespace FactorioToolAssistedSpeedrun.Views
         public void ScrollToSelected()
         {
             if (_scrollViewer is null) return;
+            if (Steps.Items.Count <= 1 || Steps.SelectedItem is null) return;
 
             var rowHeight = _scrollViewer.ScrollableHeight / (Steps.Items.Count - 1);
             var index = Math.Max(0, Steps.SelectedIndex - 100);

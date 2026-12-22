@@ -185,7 +185,7 @@
         <DataGrid
             x:Name="Steps"
             Grid.Row="2"
-            Grid.ColumnSpan="12"
+            Grid.ColumnSpan="10"
             Margin="0,5,0,0"
             AutoGenerateColumns="False"
             CanUserAddRows="False"
@@ -195,7 +195,6 @@
             CanUserSortColumns="False"
             ItemsSource="{Binding PanelService.TemplateStepCollection, Mode=OneWay}"
             SelectedIndex="{Binding PanelService.SelectedTemplateStepIndex}"
-            SelectedItem="{Binding PanelService.SelectedTemplateStep}"
             SelectionMode="Extended">
             <DataGrid.Resources>
                 <misc:BindingProxy x:Key="proxy" Data="{Binding ItemsCollection, Mode=OneWay}" />
@@ -218,15 +217,15 @@
                     </DataGridTextColumn.CellStyle>
                 </DataGridTextColumn>
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="45"
                     Binding="{Binding X}"
                     Header="X" />
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="45"
                     Binding="{Binding Y}"
                     Header="Y" />
                 <DataGridTextColumn
-                    Width="Auto"
+                    Width="60"
                     Binding="{Binding Amount}"
                     Header="Amount" />
                 <DataGridTextColumn
@@ -252,7 +251,7 @@
                     Binding="{Binding Comment}"
                     Header="Comment" />
                 <DataGridCheckBoxColumn
-                    Width="Auto"
+                    Width="35"
                     Binding="{Binding IsSkip}"
                     Header="Skip" />
             </DataGrid.Columns>

@@ -244,7 +244,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
         private void FixX(System.Collections.IList selectedItems)
         {
             var items = selectedItems.OfType<StepModel>().Select(x => x.ToEntity()).OrderBy(x => x.Location).ToList();
-            if (!items.All(x => x.Type.ContainFlag(ParameterFlag.Point)))
+            if (!items.Any(x => x.Type.ContainFlag(ParameterFlag.Point)))
             {
                 MessageBox.Show("Fix X only works with steps that have coordinates.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -264,7 +264,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
                     var command = _commandStack.Push<FixStepCommand>();
                     if (command is not null)
                     {
-                        command.Setup(new("", items, FixType.FixX, newValue));
+                        command.Setup(new("", [.. items.Where(x => x.Type.ContainFlag(ParameterFlag.Point))], FixType.FixX, newValue));
                         command.Commit();
                     }
                 }
@@ -279,7 +279,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
         private void FixY(System.Collections.IList selectedItems)
         {
             var items = selectedItems.OfType<StepModel>().Select(x => x.ToEntity()).OrderBy(x => x.Location).ToList();
-            if (!items.All(x => x.Type.ContainFlag(ParameterFlag.Point)))
+            if (!items.Any(x => x.Type.ContainFlag(ParameterFlag.Point)))
             {
                 MessageBox.Show("Fix Y only works with steps that have coordinates.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -299,7 +299,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
                     var command = _commandStack.Push<FixStepCommand>();
                     if (command is not null)
                     {
-                        command.Setup(new("", items, FixType.FixY, newValue));
+                        command.Setup(new("", [.. items.Where(x => x.Type.ContainFlag(ParameterFlag.Point))], FixType.FixY, newValue));
                         command.Commit();
                     }
                 }
@@ -314,7 +314,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
         private void FixAmount(System.Collections.IList selectedItems)
         {
             var items = selectedItems.OfType<StepModel>().Select(x => x.ToEntity()).OrderBy(x => x.Location).ToList();
-            if (!items.All(x => x.Type.ContainFlag(ParameterFlag.Amount)))
+            if (!items.Any(x => x.Type.ContainFlag(ParameterFlag.Amount)))
             {
                 MessageBox.Show("Fix Amount only works with steps that have amount.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -334,7 +334,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
                     var command = _commandStack.Push<FixStepCommand>();
                     if (command is not null)
                     {
-                        command.Setup(new("", items, FixType.FixAmount, newValue));
+                        command.Setup(new("", [.. items.Where(x => x.Type.ContainFlag(ParameterFlag.Amount))], FixType.FixAmount, newValue));
                         command.Commit();
                     }
                 }

@@ -8,7 +8,9 @@ using CommunityToolkit.Mvvm.Input;
 
 using FactorioToolAssistedSpeedrun.Commands;
 using FactorioToolAssistedSpeedrun.Commands.Features;
+using FactorioToolAssistedSpeedrun.Commands.Steps;
 using FactorioToolAssistedSpeedrun.Constants;
+using FactorioToolAssistedSpeedrun.Enums;
 using FactorioToolAssistedSpeedrun.Models.Game;
 using FactorioToolAssistedSpeedrun.Models.Prototypes;
 using FactorioToolAssistedSpeedrun.Queries;
@@ -24,6 +26,7 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
     {
         private readonly IDataService _dataService;
         private readonly LoadingService _loadingService;
+        private readonly PanelService _panelService;
 
         private readonly ICommandStack _commandStack;
         public LoadingService LoadingService => _loadingService;
@@ -39,14 +42,16 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
             _dataService = Ioc.Default.GetRequiredService<IDataService>();
             _loadingService = Ioc.Default.GetRequiredService<LoadingService>();
             _commandStack = Ioc.Default.GetRequiredService<ICommandStack>();
+            _panelService = Ioc.Default.GetRequiredService<PanelService>();
         }
 
         [ActivatorUtilitiesConstructor]
-        public MenuBarViewModel(IDataService dataService, LoadingService loadingService, ICommandStack commandStack)
+        public MenuBarViewModel(IDataService dataService, LoadingService loadingService, ICommandStack commandStack, PanelService panelService)
         {
             _dataService = dataService;
             _loadingService = loadingService;
             _commandStack = commandStack;
+            _panelService = panelService;
 
             _dataService.OnProjectDataLoaded += OnProjectDataLoaded;
             _dataService.OnGameDataLoaded += OnGameDataLoaded;
@@ -90,24 +95,35 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
         private string _scriptFolder = "";
 
         [RelayCommand]
-        private static void GoToLine()
+        private void GoToLine()
         {
-            var existingWindow = Application.Current.Windows.OfType<GoToLineWindow>().FirstOrDefault();
-            if (existingWindow is not null)
-            {
-                existingWindow.Activate();
-                if (existingWindow.WindowState == WindowState.Minimized)
-                {
-                    existingWindow.WindowState = WindowState.Normal;
-                }
-                return;
-            }
-
-            var dialog = new GoToLineWindow
+            var maxLine = _panelService.StepCollection.Count;
+            var dialog = new InputDialog($"Line number (1 - {maxLine}):", "Go to line")
             {
                 Owner = Application.Current.MainWindow
             };
-            dialog.Show();
+
+            if (dialog.ShowDialog() == true)
+            {
+                string result = dialog.ResponseText;
+
+                if (int.TryParse(result, out int newValue))
+                {
+                    if (newValue < 1)
+                    {
+                        newValue = 1;
+                    }
+                    else if (newValue > maxLine)
+                    {
+                        newValue = maxLine;
+                    }
+                    _panelService.ScrollTo(newValue);
+                }
+                else
+                {
+                    MessageBox.Show("Invalid input. Please enter a valid number.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         [RelayCommand]

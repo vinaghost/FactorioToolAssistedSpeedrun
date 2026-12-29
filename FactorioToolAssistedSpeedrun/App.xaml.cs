@@ -42,7 +42,6 @@ namespace FactorioToolAssistedSpeedrun
             services.AddSingleton<ICommandStack, CommandStack>();
 
             services.AddSingleton<MainViewModel>();
-            services.AddTransient<GoToLineViewModel>();
             services.AddTransient<ImportStringViewModel>();
             services.AddTransient<ReplaceViewModel>();
             services.AddTransient<CraftingViewModel>();

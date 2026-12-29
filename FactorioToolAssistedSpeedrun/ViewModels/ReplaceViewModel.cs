@@ -31,16 +31,16 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
         }
 
         [ObservableProperty]
-        private double _findX;
+        private string _findX = "";
 
         [ObservableProperty]
-        private double _findY;
+        private string _findY = "";
 
         [ObservableProperty]
-        private double _replaceX;
+        private string _replaceX = "";
 
         [ObservableProperty]
-        private double _replaceY;
+        private string _replaceY = "";
 
         [ObservableProperty]
         private int _instancesFound;
@@ -53,12 +53,19 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
                 MessageBox.Show("Project data is not loaded. Please load the project data file first.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+            var findXValid = double.TryParse(FindX, out var findX);
+            var findYValid = double.TryParse(FindY, out var findY);
+            if (!findXValid || !findYValid)
+            {
+                MessageBox.Show("Invalid coordinates. Please enter valid numeric values for Find X and Find Y.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
             var countPointQuery = new CountPointQuery
             {
                 ProjectDataFile = _dataService.ProjectDataFile,
-                X = FindX,
-                Y = FindY
+                X = findX,
+                Y = findY
             };
 
             InstancesFound = countPointQuery.Execute();
@@ -72,14 +79,23 @@ namespace FactorioToolAssistedSpeedrun.ViewModels
                 MessageBox.Show("Project data is not loaded. Please load the project data file first.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+            var findXValid = double.TryParse(FindX, out var findX);
+            var findYValid = double.TryParse(FindY, out var findY);
+            var replaceXValid = double.TryParse(ReplaceX, out var replaceX);
+            var replaceYValid = double.TryParse(ReplaceY, out var replaceY);
+            if (!findXValid || !findYValid || !replaceXValid || !replaceYValid)
+            {
+                MessageBox.Show("Invalid coordinates. Please enter valid numeric values for Find X, Find Y, Replace X, and Replace Y.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             var command = _commandStack.Push<ReplacePointCommand>();
             if (command is not null)
             {
-                command.Setup(new("", FindX, FindY, ReplaceX, ReplaceY));
+                command.Setup(new("", findX, findY, replaceX, replaceY));
                 command.Commit();
             }
 
-            MessageBox.Show($"Replaced {InstancesFound} instances of point ({FindX}, {FindY}) with ({ReplaceX}, {ReplaceY}).", "Replace Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"Replaced {InstancesFound} instances of point ({findX}, {findY}) with ({replaceX}, {replaceY}).", "Replace Complete", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
